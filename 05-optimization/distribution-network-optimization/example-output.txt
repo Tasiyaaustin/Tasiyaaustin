@@ -1,0 +1,13 @@
+With commitments
+[[80.  0.  0.]
+ [-0. 90. 70.]
+ [ 0.  0.  0.]]
+Profit: 10380.00
+Capacity marginal profit per additional ton: [0. 0. 0.]
+Without commitments
+[[ 0.  0.  0.]
+ [70. 90.  0.]
+ [10.  0. 70.]]
+Profit: 10910.00
+Capacity marginal profit per additional ton: [0. 6. 0.]
+Profit uplift: 5.11%
