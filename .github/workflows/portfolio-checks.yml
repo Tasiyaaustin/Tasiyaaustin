@@ -1,0 +1,45 @@
+name: Portfolio checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install project dependencies
+        run: |
+          python -m pip install -r 02-machine-learning/sku-demand-forecasting/requirements.txt -r 05-optimization/distribution-network-optimization/requirements.txt
+      - name: Compile Python and validate public examples
+        run: |
+          python -m compileall -q 02-machine-learning 03-process-automation 05-optimization scripts
+          python scripts/verify_portfolio.py
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: Install exercise dependencies
+        run: Rscript -e 'install.packages("ggplot2", repos="https://cloud.r-project.org")'
+      - name: Parse R sources
+        run: Rscript -e 'for (f in list.files(".", pattern="[.]R$", recursive=TRUE, full.names=TRUE)) parse(f)'
+      - name: Run built-in dataset exercises
+        working-directory: 01-business-analytics/statistics-and-regression-exercises
+        run: |
+          Rscript 01-iris-exploratory-analysis.R
+          Rscript 02-tree-linear-regression.R
+          Rscript -e 'stopifnot(abs(summary(lm(Girth ~ Height, data=trees))$r.squared - .2697) < .0001)'
+      - name: Run forecasting evaluation
+        working-directory: 02-machine-learning/sku-demand-forecasting
+        run: Rscript analysis.R
