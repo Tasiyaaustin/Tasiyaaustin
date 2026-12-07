@@ -1,0 +1,11 @@
+Synthetic example: 10,000 trials, seed 42
+Mean NPV: $751,699.58
+Negative NPV: 1.28%
+5th / 95th percentiles: [ 145764.11 1442148.34]
+Manufacturing cost ratio: -0.857
+Year 2 sales: +0.454
+Year 3 sales: +0.448
+Year 1 sales: +0.444
+Year 4 sales: +0.424
+Year 5 sales: +0.394
+Salvage: +0.070
