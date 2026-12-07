@@ -1,0 +1,13 @@
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+Rplots.pdf
+__pycache__/
+*.py[cod]
+.env
+.env.*
+private/
+data/*.xlsx
+data/*.pkl
+data/validated_results.json

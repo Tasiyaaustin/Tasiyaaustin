@@ -1,0 +1,11 @@
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+Rplots.pdf
+__pycache__/
+*.py[cod]
+.env
+.env.*
+private/
+data/*.csv

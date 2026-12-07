@@ -40,6 +40,12 @@ python -m pip install -r requirements.txt
 python optimize.py
 ```
 
+## Synthetic demonstration results
+
+![Synthetic scenario profit comparison](figures/profit-comparison.svg)
+
+The stored example reports 10,380 versus 10,910 illustrative monetary units (+5.11%). This is not a measured business result. Chart values are taken from [example output](example-output.txt).
+
 ## Source and access
 
 Original academic case: Duan Changshan, Fiona Yiu and Jeremy Cheng, *Sinofert Holdings Limited: Urea Distribution Planning*, Ivey Publishing (2013). The licensed case, course guidelines, original workbook and presentation containing case exhibits are excluded from this public package. Access to the original coursework is subject to applicable permissions.

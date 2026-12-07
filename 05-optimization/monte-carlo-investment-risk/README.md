@@ -36,6 +36,14 @@ python simulate.py
 
 See [example output](example-output.txt) for the separate synthetic simulation. Its results must not be compared as a direct replication of the coursework.
 
+## Synthetic demonstration results
+
+![NPV outcome interval](figures/npv-outcomes.svg)
+
+![Rank correlation sensitivity](figures/sensitivity.svg)
+
+Both charts summarize the stored [example output](example-output.txt), not the original course simulation. The interval depicts outcome percentiles, not confidence bounds or a histogram.
+
 ## Source and limitations
 
 Inspired by the course case *Simulation Modeling in Capital Budgeting: The Milk 4 All Ice Cream Project*, Domingo Castelo Joaquin and Michael J. Murray. Original course handout, team slides, workbook and screenshots are excluded pending permission to publish. The synthetic model is educational, not investment advice or evidence of deployment. Input distributions and assumptions require validation before practical use.
