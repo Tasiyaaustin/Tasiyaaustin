@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+private/
+secrets.*
+*.xlsx
+*.pdf
+*.csv
+!data/trucking_summary.csv
+!data/bnsf_sample.csv
+!data/up_sample.csv
+!output/rail_action_view.csv
+!output/update_need.csv
