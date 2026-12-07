@@ -1,0 +1,50 @@
+---
+title: "Iris Exploratory Analysis"
+output:
+  pdf_document: default
+  html_document: default
+date: "2026-09-25"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Analysis
+
+### Load dataset
+```{r}
+data(iris)
+```
+### Summary
+```{r}
+summary(iris)
+```
+### Dataset structure
+```{r}
+str(iris)
+```
+### Missing values
+```{r}
+colSums(is.na(iris))
+```
+### Preview
+```{r}
+head(iris)
+```
+### Exploratory visualization
+```{r}
+library(ggplot2)
+
+ggplot(iris, aes(x = Sepal.Length,
+                 y = Sepal.Width,
+                 color = Species)) +
+  geom_point() +
+  labs(
+    title = "Sepal Length vs Sepal Width by Species",
+    x = "Sepal Length",
+    y = "Sepal Width"
+  )
+```
+
+

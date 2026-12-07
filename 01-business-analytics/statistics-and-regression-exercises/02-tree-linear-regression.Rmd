@@ -1,0 +1,66 @@
+---
+title: "Tree Linear Regression"
+output:
+  pdf_document: default
+  html_document: default
+date: "2026-09-25"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Analysis
+
+### Load dataset
+```{r}
+data(trees)
+```
+### Summary
+```{r}
+summary(trees)
+```
+### Dataset structure
+```{r}
+str(trees)
+```
+### Missing values
+```{r}
+colSums(is.na(trees))
+```
+### Preview
+```{r}
+head(trees)
+```
+### Exploratory visualization
+```{r}
+plot(trees$Height, trees$Girth,
+     xlab = "Height",
+     ylab = "Girth",
+     main = "Tree Girth vs Height")
+```
+The scatter plot shows a positive relationship between tree height and girth. In general, taller trees tend to have larger girth, although there is some variation among the observations.
+
+### Linear regression
+```{r}
+tree_model <- lm(Girth ~ Height, data = trees)
+```
+### Model summary
+```{r}
+summary(tree_model)
+```
+### Reported model results
+
+Regression Equation:
+Girth = -6.1884 + 0.2557(Height)
+
+Multiple R-squared: 0.2697
+
+Adjusted R-squared: 0.2445
+
+F-statistic: 10.71
+
+Degrees of Freedom: 1 and 29
+
+p-value: 0.002758
+

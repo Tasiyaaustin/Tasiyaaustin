@@ -1,0 +1,57 @@
+---
+title: "Titanic Logistic Regression"
+output:
+  pdf_document: default
+  html_document: default
+date: "2026-09-26"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Analysis
+
+### Load dataset
+```{r}
+titanic <- read.csv("data/titanic.csv")
+```
+### Summary
+```{r}
+summary(titanic)
+```
+### Dataset structure
+```{r}
+str(titanic)
+```
+### Missing values
+```{r}
+colSums(is.na(titanic))
+```
+### Preview
+```{r}
+head(titanic)
+```
+### Exploratory visualization
+```{r}
+barplot(table(titanic$Sex, titanic$Survived),
+        beside = TRUE,
+        legend = TRUE,
+        xlab = "Sex",
+        ylab = "Count",
+        main = "Survival Status by Sex")
+```
+The bar plot shows that survival status differs by sex. Females appear to have a higher survival rate than males.
+
+
+### Logistic regression: survival and sex
+```{r}
+model <- glm(Survived ~ Sex,
+             data = titanic,
+             family = binomial)
+
+summary(model)
+
+exp(coef(model))
+```
+The odds of survival for males were approximately 0.0816 times the odds of survival for females.
