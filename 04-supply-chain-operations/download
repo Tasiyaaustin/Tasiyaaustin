@@ -1,0 +1,9 @@
+.env
+private/
+*.xlsx
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.csv
+!data/daily-log-template.csv
